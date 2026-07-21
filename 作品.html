@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>示例工作室 · 作品集（演示）</title>
+<style>
+  :root{
+    --ink:#20241f;
+    --paper:#f4efe4;
+    --paper-2:#faf6ec;
+    --moss:#5b6b4a;
+    --clay:#b06b45;
+    --line:#d8cfbc;
+    --muted:#7a7566;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+  /* 顶部导航 */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(244,239,228,.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:2px;font-size:18px}
+  .logo span{color:var(--clay)}
+  .nav a{color:var(--ink);text-decoration:none;margin-left:28px;font-size:15px;opacity:.75}
+  .nav a:hover{opacity:1;color:var(--clay)}
+  .nav-links{display:flex}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  /* 封面 */
+  .hero{
+    position:relative;min-height:78vh;display:flex;align-items:center;
+    background:linear-gradient(180deg,#1c2417,#2e3a26);
+    color:#fff;overflow:hidden;
+  }
+  .hero img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+  .hero .inner{position:relative;z-index:2}
+  .eyebrow{color:#d8c48a;font-weight:700;letter-spacing:3px;font-size:14px;margin-bottom:20px}
+  .hero h1{font-family:"Noto Serif SC",serif;font-size:clamp(40px,7vw,86px);line-height:1.05;font-weight:800}
+  .hero p{margin-top:22px;font-size:clamp(16px,2vw,22px);max-width:620px;opacity:.9}
+  .btn{
+    display:inline-block;margin-top:34px;padding:14px 30px;
+    background:var(--clay);color:#fff;text-decoration:none;border-radius:2px;
+    font-weight:700;letter-spacing:1px;
+  }
+  .btn:hover{background:#c07a50}
+
+  /* 通用区块 */
+  section{padding:88px 0}
+  .kicker{color:var(--clay);font-weight:700;letter-spacing:2px;font-size:13px}
+  .sec-title{font-family:"Noto Serif SC",serif;font-size:clamp(28px,4vw,46px);font-weight:800;margin:10px 0 8px}
+  .sec-sub{color:var(--muted);max-width:640px;margin-bottom:44px}
+
+  /* 作品网格 */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--paper-2);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(40,50,30,.12)}
+  .card .thumb{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#e7e0d0}
+  .card .body{padding:20px}
+  .card .tag{color:var(--moss);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+  .card h3{font-size:20px;margin:8px 0 6px}
+  .card p{color:var(--muted);font-size:14px}
+
+  /* 轮播 */
+  .carousel{position:relative}
+  .track{display:flex;gap:20px;overflow:hidden}
+  .track img{width:calc((100% - 80px)/5);aspect-ratio:2/3;object-fit:cover;border-radius:4px;flex:0 0 auto;background:#e7e0d0}
+  @media(max-width:900px){.track img{width:calc((100% - 20px)/2)}}
+  .carousel-ctrl{display:flex;align-items:center;gap:14px;margin-top:20px}
+  .carousel-ctrl button{border:1px solid var(--line);background:var(--paper-2);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--ink)}
+  .carousel-ctrl button:hover{background:var(--clay);color:#fff;border-color:var(--clay)}
+  .counter{font-weight:700;color:var(--muted)}
+
+  /* 关于 */
+  .about{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+  @media(max-width:800px){.about{grid-template-columns:1fr}}
+  .about img{width:100%;border-radius:4px;aspect-ratio:4/3;object-fit:cover;background:#e7e0d0}
+  .stats{display:flex;gap:36px;margin-top:28px}
+  .stats .n{font-family:"Noto Serif SC",serif;font-size:38px;font-weight:800;color:var(--clay)}
+  .stats .l{color:var(--muted);font-size:13px}
+
+  /* 联系 */
+  .contact{background:#2e3a26;color:#fff;text-align:center}
+  .contact .sec-title{color:#fff}
+  .contact a.mail{color:#d8c48a;font-size:clamp(22px,3vw,34px);text-decoration:none;font-weight:700;border-bottom:2px solid #d8c48a;padding-bottom:4px}
+  footer{background:#1c2417;color:rgba(255,255,255,.6);text-align:center;padding:30px 0;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">示例<span>工作室</span></div>
+    <nav class="nav-links">
+      <a href="#work">作品</a>
+      <a href="#series">系列</a>
+      <a href="#about">关于</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<!-- 封面 -->
+<div class="hero">
+  <img class="cover" src="assets/cover.jpg" alt="封面">
+  <div class="wrap inner">
+    <div class="eyebrow">DESIGN STUDIO · EST. 2019</div>
+    <h1>让每个想法<br>都有被看见的样子</h1>
+    <p>我们是一间小而专注的独立设计工作室，专注品牌视觉、空间与数字体验。</p>
+    <a class="btn" href="#work">查看作品 →</a>
+  </div>
+</div>
+
+<!-- 作品 -->
+<section id="work">
+  <div class="wrap">
+    <div class="kicker">SELECTED WORK</div>
+    <div class="sec-title">精选作品</div>
+    <div class="sec-sub">过去三年里，我们和 40 多个团队一起，把抽象的想法变成了能触摸的东西。</div>
+    <div class="grid">
+      <div class="card">
+        <img class="thumb" src="assets/work-01.jpg" alt="">
+        <div class="body"><div class="tag">品牌视觉</div><h3>山下咖啡·品牌重塑</h3><p>为一家社区咖啡馆重新设计标识与包装系统。</p></div>
+      </div>
+      <div class="card">
+        <img class="thumb" src="assets/work-02.jpg" alt="">
+        <div class="body"><div class="tag">空间设计</div><h3>浮岛书店</h3><p>把一间旧仓库改造成 300㎡ 的独立书店。</p></div>
+      </div>
+      <div class="card">
+        <img class="thumb" src="assets/work-03.jpg" alt="">
+        <div class="body"><div class="tag">数字体验</div><h3>四季食谱 App</h3><p>一款按节气推荐家常菜的移动应用界面。</p></div>
+      </div>
+      <div class="card">
+        <img class="thumb" src="assets/work-04.jpg" alt="">
+        <div class="body"><div class="tag">包装设计</div><h3>拾光茶礼</h3><p>一套围绕二十四节气的茶叶礼盒包装。</p></div>
+      </div>
+      <div class="card">
+        <img class="thumb" src="assets/work-05.jpg" alt="">
+        <div class="body"><div class="tag">品牌视觉</div><h3>river 音乐节</h3><p>为独立音乐节打造的整套视觉识别系统。</p></div>
+      </div>
+      <div class="card">
+        <img class="thumb" src="assets/work-06.jpg" alt="">
+        <div class="body"><div class="tag">插画</div><h3>城市清晨系列</h3><p>为本地杂志绘制的一组城市生活插画。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 系列轮播 -->
+<section id="series" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="kicker">SERIES</div>
+    <div class="sec-title">「留白」海报系列</div>
+    <div class="sec-sub">一组关于东方留白美学的实验性海报，共 12 张。</div>
+    <div class="carousel">
+      <div class="track" id="track">
+        <img src="assets/poster-01.jpg" alt="">
+        <img src="assets/poster-02.jpg" alt="">
+        <img src="assets/poster-03.jpg" alt="">
+        <img src="assets/poster-04.jpg" alt="">
+        <img src="assets/poster-05.jpg" alt="">
+        <img src="assets/poster-06.jpg" alt="">
+        <img src="assets/poster-07.jpg" alt="">
+        <img src="assets/poster-08.jpg" alt="">
+      </div>
+      <div class="carousel-ctrl">
+        <button id="prev">‹</button>
+        <span class="counter" id="counter">1 / 8</span>
+        <button id="next">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 关于 -->
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <div class="kicker">ABOUT US</div>
+      <div class="sec-title">关于我们</div>
+      <p style="color:var(--muted);margin-top:8px">这是一段占位介绍文字。示例工作室是一个用于演示的虚构团队，我们相信好的设计不是装饰，而是让复杂的东西变简单、让普通的东西被记住。我们不追求做很多，只想把手上的每一件做到自己满意。</p>
+      <div class="stats">
+        <div><div class="n">40+</div><div class="l">合作团队</div></div>
+        <div><div class="n">7</div><div class="l">获奖项目</div></div>
+        <div><div class="n">3</div><div class="l">核心成员</div></div>
+      </div>
+    </div>
+    <img src="assets/studio.jpg" alt="工作室">
+  </div>
+</section>
+
+<!-- 联系 -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="kicker" style="color:#d8c48a">GET IN TOUCH</div>
+    <div class="sec-title">有想法？聊聊看</div>
+    <p style="opacity:.8;margin-bottom:30px">无论是一个刚冒头的念头，还是一个明确的项目，都欢迎写信给我们。</p>
+    <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 示例工作室（虚构）· 本页面仅为演示，公司/作品/联系方式均为占位内容
+</footer>
+
+<script>
+  // 轮播：每次移动一张
+  const track = document.getElementById('track');
+  const imgs = track.children.length;
+  const counter = document.getElementById('counter');
+  let idx = 0;
+  function render(){
+    const step = track.children[0].getBoundingClientRect().width + 20;
+    track.style.transform = `translateX(${-idx*step}px)`;
+    track.style.transition = 'transform .35s ease';
+    counter.textContent = (idx+1) + ' / ' + imgs;
+  }
+  document.getElementById('next').onclick = ()=>{ idx = Math.min(idx+1, imgs-1); render(); };
+  document.getElementById('prev').onclick = ()=>{ idx = Math.max(idx-1, 0); render(); };
+  render();
+</script>
+
+</body>
+</html>
